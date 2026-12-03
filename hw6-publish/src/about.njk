@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: About
+description: About Wenqing Deng, a UC San Diego Mathematics-Computer Science student.
+permalink: about.html
+---
+<h1>About me</h1>
+    <section aria-labelledby="education">
+      <h2 id="education">Education and interests</h2>
+      <p>I am pursuing a B.S. in Mathematics-Computer Science at UC San Diego, from September 2023 to an expected June 2027 graduation.</p>
+      <p>My coursework includes Data Structures, Systems Programming, Machine Learning, Recommender Systems,
+      Object-Oriented Design, Graph Theory, Probability, and Cryptography. My experience includes full-stack development,
+      backend systems, and applications that retrieve information for AI-generated answers.</p>
+      <p>I have also achieved USACO Gold.</p>
+    </section>
+    <section aria-labelledby="hirebeat">
+      <h2 id="hirebeat">Hirebeat internship</h2>
+      <p>Software Development Engineer Intern, July to September 2025.</p>
+      <ul>
+        <li>Refactored Google reCAPTCHA v3 into an app-level React provider so registration pages could share token execution.</li>
+        <li>Fixed registration confirmation to use the submitted email, added a cancel path, and built reusable account activation layouts.</li>
+        <li>Used functional React state updates to prevent notification changes from overwriting one another, and added scroll regions for long notifications.</li>
+      </ul>
+      <h3>A concrete debugging example</h3>
+      <p>Notification updates could use an older copy of state, often called <i>stale state</i>.
+      I changed these updates to use the previous state supplied by React's functional setter.
+      This addressed the update logic in addition to how the notifications appeared on screen.</p>
+    </section>
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills connected to examples</h2>
+      <ul>
+        <li>React and Express: the upload and question-answering flow in <a href="{{ '/projects/agentai-pdf-assistant/' | url }}">AgentAI</a>.</li>
+        <li>Java, Spring Boot, and PostgreSQL: authentication and cart services in <a href="{{ '/projects/onlineorder/' | url }}">OnlineOrder</a>.</li>
+        <li>React and Next.js: shared providers, layouts, and notification updates at Hirebeat.</li>
+      </ul>
+    </section>

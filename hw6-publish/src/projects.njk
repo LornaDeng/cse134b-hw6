@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Projects
+description: Browse project case studies from Wenqing Deng's portfolio.
+permalink: projects/index.html
+scripts:
+  - /assets/github-projects.js
+---
+<h1>Projects</h1>
+<p>These case studies describe a visitor task, implementation choices, and current limitations.</p>
+<div class="repo-tools js-only"><button id="repo-mode-toggle" type="button" aria-pressed="false">Use compact view</button></div>
+<section aria-labelledby="project-collection">
+  <h2 id="project-collection">Project case studies</h2>
+  <div class="project-grid">
+  {% for project in projects %}
+    <article class="project-card">
+      <h3><a href="{{ ('/projects/' + project.slug + '/') | url }}">{{ project.title }}</a></h3>
+      <p>{{ project.summary }}</p><p class="tag-list"><strong>Stack:</strong> {{ project.stack | join(', ') }}</p>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+<section aria-labelledby="github-projects-heading">
+  <h2 id="github-projects-heading">Recent public GitHub projects</h2>
+  <p>This list checks my public GitHub profile for recent repositories. If the API is unavailable, the project case studies remain usable.</p>
+  <github-project-panel data-username="LornaDeng">
+    <p class="repo-status" data-repo-status role="status" aria-live="polite">Featured portfolio projects are listed below. Enable JavaScript to load recent GitHub repositories.</p>
+    <ul class="repo-list" data-repo-list>
+      <li><a href="{{ '/projects/agentai-pdf-assistant/' | url }}">AgentAI PDF Assistant</a><p class="repo-meta">PDF question answering with retrieval-augmented generation.</p></li>
+      <li><a href="{{ '/projects/onlineorder/' | url }}">OnlineOrder</a><p class="repo-meta">Restaurant discovery, sign-in, and cart management.</p></li>
+      <li><a href="{{ '/projects/hirebeat/' | url }}">Hirebeat registration and notifications</a><p class="repo-meta">Reusable React flows and notification updates.</p></li>
+    </ul>
+    <button class="js-only" type="button" data-repo-retry>Retry loading GitHub projects</button>
+  </github-project-panel>
+  <p><a href="https://github.com/LornaDeng">Visit my GitHub profile</a> for the source repositories.</p>
+</section>

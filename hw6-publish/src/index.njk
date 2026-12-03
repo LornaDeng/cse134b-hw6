@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+title: Home
+description: Wenqing Deng's software engineering portfolio.
+permalink: index.html
+---
+<h1>Wenqing Deng</h1>
+    <p>I am a Mathematics-Computer Science student at the University of California, San Diego.
+    I build full-stack applications and backend services, including an assistant for PDF questions and an online food ordering workflow.</p>
+    <p><strong>Expected graduation: June 2027. Available for full-time Software Engineer roles starting July 2027.</strong></p>
+    <p><a href="{{ '/projects/' | url }}">Explore my projects</a> or <a href="{{ '/resume.html' | url }}">read my resume</a>.</p>
+    <section aria-labelledby="selected-work">
+      <h2 id="selected-work">Selected projects</h2>
+      <article>
+        <h3><a href="{{ '/projects/agentai-pdf-assistant/' | url }}">AgentAI PDF Assistant</a></h3>
+        <p>Upload a PDF and ask questions about its contents. The application retrieves relevant passages before generating an answer,
+        while a separate web search route can return another response.</p>
+      </article>
+      <article>
+        <h3><a href="{{ '/projects/onlineorder/' | url }}">OnlineOrder</a></h3>
+        <p>Browse restaurants and menus, sign in, and manage a cart. The React interface connects to a Spring Boot backend and PostgreSQL database.</p>
+      </article>
+    </section>
+    <section aria-labelledby="experience-preview">
+      <h2 id="experience-preview">Internship experience</h2>
+      <p>At Hirebeat, I worked on registration, account activation layouts, and notification handling in a React and Next.js application.</p>
+      <p><a href="{{ '/about.html#hirebeat' | url }}">Read about my Hirebeat contributions</a>.</p>
+    </section>

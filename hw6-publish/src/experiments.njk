@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+title: Experiments
+description: A clearly labeled API experiment from earlier portfolio work.
+permalink: experiments.html
+scripts:
+  - /assets/cat-fact-panel.js
+---
+<h1>Experiments</h1>
+<p>This page keeps a small HW5 API experiment separate from the main portfolio. The visitor-facing GitHub project list is on the <a href="{{ '/projects/' | url }}">Projects page</a>.</p>
+<section aria-labelledby="cat-facts"><h2 id="cat-facts">Cat fact API experiment</h2>
+<p>This component demonstrates loading data from an API, exposing compact and expanded modes, and saving a preference. It is an experiment, not the main portfolio feature.</p>
+<button id="cat-fact-mode" type="button" aria-pressed="false">Use compact view</button>
+<cat-fact-panel><p>JavaScript is needed for the cat fact experiment. Portfolio navigation and project details use ordinary links.</p></cat-fact-panel>
+<noscript><p>This widget needs JavaScript. The rest of the portfolio remains available without it.</p></noscript></section>

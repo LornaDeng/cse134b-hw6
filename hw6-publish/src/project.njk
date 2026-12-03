@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: projects
+  size: 1
+  alias: project
+permalink: "projects/{{ project.slug }}/index.html"
+eleventyComputed:
+  title: "{{ project.title }}"
+  description: "{{ project.summary }}"
+---
+<p class="breadcrumb"><a href="{{ '/projects/' | url }}">← All projects</a></p>
+<h1>{{ project.title }}</h1>
+<p class="project-summary">{{ project.summary }}</p>
+<p class="tag-list"><strong>Technologies:</strong> {{ project.stack | join(', ') }}</p>
+{% if project.workflow %}
+<section aria-labelledby="workflow"><h2 id="workflow">Workflow</h2><ol class="process-flow">{% for step in project.workflow %}<li>{{ step }}</li>{% endfor %}</ol></section>
+{% endif %}
+<section aria-labelledby="task"><h2 id="task">The user task</h2><p>{{ project.task }}</p></section>
+<section aria-labelledby="implementation"><h2 id="implementation">Implementation</h2><ul>{% for item in project.steps %}<li>{{ item }}</li>{% endfor %}</ul></section>
+<section aria-labelledby="scope"><h2 id="scope">Current scope</h2><p>{{ project.scope }}</p></section>
+<p><a href="{{ '/projects/' | url }}">Back to the project index</a></p>

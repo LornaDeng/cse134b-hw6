@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ description or 'Wenqing Deng — Mathematics-Computer Science student and software engineer.' }}">
+  <title>{{ title }} | Wenqing Deng</title>
+  <link rel="icon" href="{{ '/assets/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/main.css' | url }}">
+  <script src="{{ '/assets/theme.js' | url }}" defer></script>
+  {% for script in scripts or [] %}<script src="{{ script | url }}" defer></script>{% endfor %}
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header>
+  <p class="site-name"><a href="{{ '/' | url }}"><span translate="no">Wenqing Deng</span></a></p>
+  <nav aria-label="Main navigation"><ul>
+    <li><a href="{{ '/' | url }}"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Home</a></li>
+    <li><a href="{{ '/about.html' | url }}"{% if page.url == '/about.html' %} aria-current="page"{% endif %}>About</a></li>
+    <li><a href="{{ '/projects/' | url }}"{% if page.url.slice(0, 10) == '/projects/' %} aria-current="page"{% endif %}>Projects</a></li>
+    <li><a href="{{ '/resume.html' | url }}"{% if page.url == '/resume.html' %} aria-current="page"{% endif %}>Resume</a></li>
+    <li><a href="{{ '/contact.html' | url }}"{% if page.url == '/contact.html' %} aria-current="page"{% endif %}>Contact</a></li>
+  </ul></nav>
+  <div class="theme-controls js-only"><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Switch to dark theme</button></div>
+</header>
+<main id="main-content">{{ content | safe }}</main>
+{% include "footer.njk" %}
+</body></html>
