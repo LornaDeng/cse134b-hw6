@@ -3,14 +3,7 @@
     "title": "AgentAI PDF Assistant",
     "slug": "agentai-pdf-assistant",
     "summary": "A React and Express assistant that answers questions about uploaded PDFs using retrieved passages, with a separate web-search route.",
-    "stack": [
-      "React",
-      "Express",
-      "LangChain",
-      "OpenAI",
-      "MCP",
-      "SerpAPI"
-    ],
+    "stack": ["React", "Express", "LangChain", "OpenAI", "MCP", "SerpAPI"],
     "task": "A reader needs to find an answer inside a long PDF without searching the whole document manually.",
     "steps": [
       "The Express service extracts PDF text, splits it into overlapping chunks, creates embeddings, and stores them in an in-memory vector index.",
@@ -18,24 +11,13 @@
       "Document and web requests run independently, so one provider can still return a result if the other fails."
     ],
     "scope": "The vector index is held in server memory and is not durable. Retrieval provides context but does not guarantee every generated answer is correct.",
-    "workflow": [
-      "Upload PDF",
-      "Split and embed text",
-      "Retrieve passages",
-      "Generate answer"
-    ]
+    "workflow": ["Upload PDF", "Split and embed text", "Retrieve passages", "Generate answer"]
   },
   {
     "title": "OnlineOrder",
     "slug": "onlineorder",
     "summary": "A food-ordering workflow for discovering restaurants and menus, signing in, managing cart quantities, and reviewing a demo checkout.",
-    "stack": [
-      "React",
-      "Ant Design",
-      "Java",
-      "Spring Boot",
-      "PostgreSQL"
-    ],
+    "stack": ["React", "Ant Design", "Java", "Spring Boot", "PostgreSQL"],
     "task": "A customer should be able to move from browsing a menu to reviewing a cart while the application associates changes with the signed-in user.",
     "steps": [
       "Spring Data JDBC entities and repositories support persisted data, and transactional services update item quantities and cart totals together.",
@@ -43,29 +25,71 @@
       "The demo checkout clears the cart; payment processing, delivery fulfillment, and order history are outside the current scope."
     ],
     "scope": "Checkout is a demonstration. It does not process payments or fulfill deliveries.",
-    "workflow": [
-      "Sign in",
-      "Browse a menu",
-      "Add menu items",
-      "Review the cart"
-    ]
+    "workflow": ["Sign in", "Browse a menu", "Add menu items", "Review the cart"]
   },
   {
     "title": "Hirebeat Registration and Notifications",
     "slug": "hirebeat",
     "summary": "Internship work improving registration, account activation layouts, and notification state handling in a React and Next.js application.",
-    "stack": [
-      "React",
-      "Next.js",
-      "reCAPTCHA v3",
-      "TypeScript"
-    ],
+    "stack": ["React", "Next.js", "reCAPTCHA v3", "TypeScript"],
     "task": "The registration and account activation experience needed reusable behavior across pages, and notification updates needed to stay consistent as new items arrived.",
     "steps": [
       "Moved reCAPTCHA v3 token execution into an app-level provider so registration pages could share it without page-level script handling.",
       "Updated registration confirmation to use the submitted email value, added a cancel path, and built reusable no-sidebar activation layouts.",
       "Changed notification state updates to use React's functional setter and added dedicated scroll regions for long notification content."
     ],
-    "scope": "This entry describes work completed during the July\u2013September 2025 software development internship."
+    "scope": "This entry describes work completed during the July–September 2025 software development internship."
+  },
+  {
+    "title": "Social AI Media Platform",
+    "slug": "social-ai-media-platform",
+    "summary": "A full-stack social media platform for publishing, searching, and browsing AI-generated images, with authenticated Go APIs and cloud image storage.",
+    "stack": ["Go", "REST API", "JWT", "Elasticsearch", "Google Cloud Storage", "React", "Material UI"],
+    "task": "A user should be able to create an account, publish and find image posts, and browse a gallery while protected actions remain tied to the signed-in user.",
+    "steps": [
+      "Implemented public sign-up and sign-in endpoints alongside JWT-protected upload, search, and delete routes in a Go REST API.",
+      "Stored searchable user and post metadata in Elasticsearch and uploaded image objects to Google Cloud Storage.",
+      "Connected a React and Material UI client for authenticated publishing, search, gallery browsing, and AI image generation."
+    ],
+    "scope": "The entry describes the application architecture and implemented flows; hosting and production-scale reliability details are not represented here."
+  },
+  {
+    "title": "Recommendation System Modeling & Evaluation Pipeline",
+    "slug": "recommendation-system",
+    "summary": "A multi-task machine learning pipeline for user-rating regression and anime-type classification, with shared data preparation and model evaluation.",
+    "stack": ["Python", "Machine Learning", "Random Forest", "Gradient Boosting", "XGBoost"],
+    "task": "Compare models across two prediction tasks while making their performance and failure patterns measurable on cleaned ratings and metadata.",
+    "steps": [
+      "Cleaned user ratings and engineered metadata features for rating regression and anime-type multiclass classification.",
+      "Compared baseline, Random Forest, Gradient Boosting, and XGBoost models within one evaluation pipeline.",
+      "Used RMSE and R-squared for regression, and macro F1, residuals, and confusion matrices to inspect classification performance and errors."
+    ],
+    "scope": "This is an offline modeling and evaluation project; it does not describe a deployed recommendation service or live user feedback loop."
+  },
+  {
+    "title": "Spotify-Style Android Music App",
+    "slug": "spotify-style-android-app",
+    "summary": "An Android music application with playlists, favorites, and a persistent player, backed by a Ktor service and local favorite storage.",
+    "stack": ["Kotlin", "Jetpack Compose", "MVVM", "StateFlow", "Hilt", "Retrofit", "Ktor", "Room", "ExoPlayer"],
+    "task": "Keep music browsing and playback state consistent as listeners move between home, playlist, and favorites screens.",
+    "steps": [
+      "Built home, playlist, favorites, and persistent player-bar experiences with Compose, Android Navigation, MVVM, StateFlow, and Hilt.",
+      "Connected repositories and ViewModels to Retrofit feed and playlist endpoints served by a Ktor backend, exposing loading and error states to the UI.",
+      "Persisted favorites with Room and used an Activity-scoped ExoPlayer controller so playback state continues across screens."
+    ],
+    "scope": "The project demonstrates client, API, and playback integration; it is a Spotify-style learning project, not the Spotify service."
+  },
+  {
+    "title": "Student Clock",
+    "slug": "student-clock",
+    "summary": "A JavaFX study planner that tracks courses, assignments, study sessions, completion, and progress against estimated effort.",
+    "stack": ["Java", "JavaFX", "SQLite", "MVP", "Repository Pattern", "JUnit"],
+    "task": "Help students see what is due, record study time, and understand whether their progress is keeping pace with estimated effort.",
+    "steps": [
+      "Built dashboard and timeline views for courses, assignments, logged sessions, completion status, and estimated-effort progress.",
+      "Separated JavaFX views, domain calculations, and SQLite persistence with Presenter/Observer and Repository layers, plus Builder and Factory patterns.",
+      "Expanded JUnit user-story coverage for progress calculations, behind-schedule sorting, mock time, restart persistence, and mark-as-done flows."
+    ],
+    "scope": "The application is a local JavaFX study planner backed by SQLite; it does not include cloud synchronization or a mobile client."
   }
 ]
