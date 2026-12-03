@@ -4,7 +4,7 @@
   "private": true,
   "description": "Wenqing Deng's portfolio, generated with Eleventy.",
   "scripts": {
-    "build": "eleventy",
+    "build": "eleventy --config=eleventy.config.js",
     "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory _site"
   },
   "devDependencies": {
