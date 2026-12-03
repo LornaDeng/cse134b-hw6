@@ -19,23 +19,21 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: hw6-publish/package-lock.json
+          cache-dependency-path: package-lock.json
       - run: npm ci
-        working-directory: hw6-publish
       - name: Build the portfolio
         run: npm run build
-        working-directory: hw6-publish
         env:
           SITE_BASE: /cse134b-hw6/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: hw6-publish/_site
+          path: _site
   deploy:
+    needs: build
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
