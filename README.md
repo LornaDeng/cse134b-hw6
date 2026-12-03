@@ -4,10 +4,9 @@
 
 ## Build and preview
 
-The portfolio source is in [`hw6-publish/`](hw6-publish/). With Node.js 24, run:
+The Eleventy configuration and npm package files are at the repository root. Templates and assets are in hw6-publish/src/. With Node.js 24, run from the repository root:
 
 ```sh
-cd hw6-publish
 npm ci
 SITE_BASE=/cse134b-hw6/ npm run build
 npm run preview
